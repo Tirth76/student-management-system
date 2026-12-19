@@ -1,16 +1,31 @@
 from fastapi import FastAPI,HTTPException
 import psycopg2
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+import os 
+
+load_dotenv()
+
 
 app = FastAPI()
 
-connection = psycopg2.connect(
-    host='localhost',
-    port=5432,
-    database='postgres',
-    user='postgres',
-    password='777777'
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],       # Use ["*"] to allow all origins (only when allow_credentials=False)
+    allow_credentials=False,      # Allow cookies and authorization headers
+    allow_methods=["*"],         # Allow all HTTP methods (GET, POST, PUT, DELETE, etc.)
+    allow_headers=["*"],         # Allow all request headers
 )
+
+# connection = psycopg2.connect(
+#     host='localhost',
+#     port=5432,
+#     database='postgres',
+#     user='postgres',
+#     password='777777'
+# )
+connection = psycopg2.connect(os.getenv('DATABASE_URL'))
 
 class Student(BaseModel):
     id: int = None
